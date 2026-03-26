@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carnicería El Buen Corte | Calidad y Tradición</title>
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Fuentes -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ESTILOS GENERALES (CSS) --- */
+        :root {
+            --primary: #c0392b; /* Rojo Carne */
+            --secondary: #2c3e50; /* Azul Oscuro */
+            --accent: #f39c12; /* Dorado */
+            --light: #ecf0f1;
+            --dark: #1a1a1a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Roboto', sans-serif; background-color: #f9f9f9; color: var(--dark); }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        
+        /* Header */
+        header {
+            background-color: var(--dark);
+            color: white;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--primary); }
+        .logo span { color: white; }
+
+        nav ul { display: flex; list-style: none; gap: 20px; }
+        nav a { color: white; text-decoration: none; font-weight: 500; transition: 0.3s; }
+        nav a:hover { color: var(--primary); }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: var(--primary);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 50%;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+        .hero h1 { font-size: 3rem; margin-bottom: 1rem; }
+        .btn {
+            background: var(--primary);
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .btn:hover { background: #a93226; }
+
+        /* Productos */
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem 1rem; }
+        .section-title { text-align: center; margin-bottom: 2rem; color: var(--secondary); }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .product-card:hover { transform: translateY(-5px); }
+        
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .product-info { padding: 1.5rem; }
+        .product-price { color: var(--primary); font-weight: bold; font-size: 1.2rem; }
+        .add-btn {
+            width: 100%;
+            padding: 10px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            margin-top: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .add-btn:hover { background: var(--primary); }
+
+        /* Modal Carrito */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            max-width: 400px;
+            height: 100%;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+            z-index: 2000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .cart-header { display: flex; justify-content: space-between; margin-bottom: 20px; border-bottom: 1px solid #ddd; padding-bottom: 10px; }
+        .close-cart { cursor: pointer; font-size: 1.5rem; }
+        
+        .cart-item { display: flex; justify-content: space-between; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .cart-total { font-size: 1.5rem; font-weight: bold; text-align: right; margin-top: 20px; }
+        
+        .whatsapp-btn {
+            display: block;
+            width: 100%;
+            background: #25D366;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer { background: var(--dark); color: white; text-align: center; padding: 2rem; margin-top: 3rem; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            nav ul { display: none; } /* En una versión completa se añadiría menú hamburguesa */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">El Buen <span>Corte</span></div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#carnes">Carnes</a></li>
+                <li><a href="#embutidos">Embutidos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon" onclick="toggleCart()">
+            <i class="fas fa-shopping-basket"></i>
+            <span class="cart-count" id="cart-count">0</span>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+        <div>
+            <h1>Calidad Premium en tu Mesa</h1>
+            <p>Cortes selectos y embutidos artesanales</p>
+            <br>
+            <a href="#carnes" class="btn">Ver Catálogo</a>
+        </div>
+    </section>
+
+    <!-- Sección Carnes -->
+    <section class="container" id="carnes">
+        <h2 class="section-title">Cortes Frescos</h2>
+        <div class="products-grid" id="carnes-container">
+            <!-- Se llena con JS -->
+        </div>
+    </section>
+
+    <!-- Sección Embutidos -->
+    <section class="container" id="embutidos">
+        <h2 class="section-title">Embutidos Artesanales</h2>
+        <div class="products-grid" id="embutidos-container">
+            <!-- Se llena con JS -->
+        </div>
+    </section>
+
+    <!-- Carrito Lateral -->
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-header">
+            <h3>Tu Pedido</h3>
+            <span class="close-cart" onclick="toggleCart()">&times;</span>
+        </div>
+        <div id="cart-items">
+            <p>El carrito está vacío</p>
+        </div>
+        <div class="cart-total">Total: $<span id="cart-total">0</span></div>
+        <a href="#" class="whatsapp-btn" id="whatsapp-link" target="_blank">
+            <i class="fab fa-whatsapp"></i> Enviar Pedido por WhatsApp
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contacto">
+        <p>📍 Calle Principal 123, Ciudad</p>
+        <p>📞 (555) 123-4567</p>
+        <p>© 2023 Carnicería El Buen Corte</p>
+    </footer>
+
+    <script>
+        /* --- LÓGICA JAVASCRIPT --- */
+
+        // 1. Base de datos de productos (Simulada)
+        const productos = [
+            { id: 1, nombre: "Bife de Chorizo", precio: 1200, tipo: "carne", img: "https://images.unsplash.com/photo-1615937657715-bc7b4b7962c1?auto=format&fit=crop&w=500&q=60" },
+            { id: 2, nombre: "Asado de Tira", precio: 950, tipo: "carne", img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=500&q=60" },
+            { id: 3, nombre: "Pechuga de Pollo", precio: 600, tipo: "carne", img: "https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=500&q=60" },
+            { id: 4, nombre: "Chorizo Parrillero", precio: 800, tipo: "embutido", img: "https://images.unsplash.com/photo-1597439735929-e2d837536745?auto=format&fit=crop&w=500&q=60" },
+            { id: 5, nombre: "Jamón Serrano", precio: 1500, tipo: "embutido", img: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=500&q=60" },
+            { id: 6, nombre: "Salchicha Alemana", precio: 700, tipo: "embutido", img: "https://images.unsplash.com/photo-1588612502682-849c6778c939?auto=format&fit=crop&w=500&q=60" }
+        ];
+
+        let carrito = [];
+
+        // 2. Renderizar Productos al cargar
+        function renderizarProductos() {
+            const carnesContainer = document.getElementById('carnes-container');
+            const embutidosContainer = document.getElementById('embutidos-container');
+
+            productos.forEach(prod => {
+                const card = `
+                    <div class="product-card">
+                        <img src="${prod.img}" alt="${prod.nombre}" class="product-img">
+                        <div class="product-info">
+                            <h3>${prod.nombre}</h3>
+                            <p class="product-price">$${prod.precio} / kg</p>
+                            <button class="add-btn" onclick="agregarAlCarrito(${prod.id})">
+                                <i class="fas fa-plus"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                if(prod.tipo === 'carne') carnesContainer.innerHTML += card;
+                else embutidosContainer.innerHTML += card;
+            });
+        }
+
+        // 3. Función Agregar al Carrito
+        function agregarAlCarrito(id) {
+            const producto = productos.find(p => p.id === id);
+            carrito.push(producto);
+            actualizarCarrito();
+            alert(`${producto.nombre} agregado!`);
+        }
+
+        // 4. Actualizar Interfaz del Carrito
+        function actualizarCarrito() {
+            const cartItems = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total');
+            
+            cartItems.innerHTML = '';
+            let total = 0;
+
+            if(carrito.length === 0) {
+                cartItems.innerHTML = '<p>Tu carrito está vacío</p>';
+            } else {
+                carrito.forEach((prod, index) => {
+                    total += prod.precio;
+                    cartItems.innerHTML += `
+                        <div class="cart-item">
+                            <div>
+                                <strong>${prod.nombre}</strong><br>
+                                <small>$${prod.precio}</small>
+                            </div>
+                            <span style="color:red; cursor:pointer;" onclick="eliminarDelCarrito(${index})">
+                                <i class="fas fa-trash"></i>
+                            </span>
+                        </div>
+                    `;
+                });
+            }
+
+            cartCount.innerText = carrito.length;
+            cartTotal.innerText = total;
+            actualizarLinkWhatsApp(total);
+        }
+
+        // 5. Eliminar del Carrito
+        function eliminarDelCarrito(index) {
+            carrito.splice(index, 1);
+            actualizarCarrito();
+        }
+
+        // 6. Mostrar/Ocultar Carrito
+        function toggleCart() {
+            const modal = document.getElementById('cart-modal');
+            modal.style.display = modal.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // 7. Generar Link de WhatsApp
+        function actualizarLinkWhatsApp(total) {
+            const numeroTelefono = "5215551234567"; // CAMBIAR POR TU NÚMERO REAL
+            let mensaje = "Hola, quiero realizar el siguiente pedido:%0A";
+            
+            carrito.forEach(prod => {
+                mensaje += `- ${prod.nombre} ($${prod.precio})%0A`;
+            });
+            
+            mensaje += `%0ATotal estimado: $${total}`;
+            
+            const link = `https://wa.me/${numeroTelefono}?text=${mensaje}`;
+            document.getElementById('whatsapp-link').href = link;
+        }
+
+        // Inicializar
+        renderizarProductos();
+
+    </script>
+</body>
+</html>
